@@ -1,0 +1,24 @@
+name = "passander-vault"
+main = "src/index.ts"
+compatibility_date = "2025-10-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "passander-vault"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "../database/migrations"
+
+[vars]
+ENVIRONMENT = "development"
+ACCESS_TOKEN_TTL_SECONDS = "900"
+REFRESH_TOKEN_TTL_SECONDS = "2592000"
+ALLOWED_ORIGINS = ""
+PERSONAL_ACCOUNT_EMAIL = ""
+EMAIL_VERIFICATION_DISABLED = "false"
+
+# Configure sensitive secrets via `wrangler secret put <NAME>`:
+# - JWT_SIGNING_SECRET
+# - TOTP_ENCRYPTION_KEY
+# - TURNSTILE_SECRET_KEY (optional)
+# - FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY (optional FCM)

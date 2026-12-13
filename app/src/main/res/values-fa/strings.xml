@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PassAnder</string>
+    <string name="brand_creator">پروژه الکس (Alex Project)</string>
+    <string name="brand_tagline">رمز شما. همیشه امن.</string>
+    <string name="brand_zero_knowledge_badge">گاوصندوق دانشِ صفر</string>
+
+    <!-- Onboarding & Welcome -->
+    <string name="welcome_title">رمز شما. همیشه امن.</string>
+    <string name="welcome_subtitle">رمزنگاری دانشِ صفر روی دستگاه شما. رمز اصلی و کلیدهای رمزگشایی هرگز از سخت‌افزار شما خارج نمی‌شوند.</string>
+    <string name="welcome_pillar_1_title">احراز هویت تفکیک‌شده</string>
+    <string name="welcome_pillar_1_desc">ورود به حساب کلودفلر کاملاً از رمز اصلی گاوصندوق محلی جداست.</string>
+    <string name="welcome_pillar_2_title">Argon2id + AES-256-GCM</string>
+    <string name="welcome_pillar_2_desc">تمام اطلاعات پیش از همگام‌سازی روی گوشی شما رمزنگاری و احراز اصالت می‌شوند.</string>
+    <string name="welcome_pillar_3_title">بدون درِ پشتی بازیابی سرور</string>
+    <string name="welcome_pillar_3_desc">فقط رمز اصلی شما یا یک دستگاه مورد اعتمادِ مجاز می‌تواند گاوصندوق را باز کند.</string>
+    <string name="action_create_account">ساخت حساب ابری</string>
+    <string name="action_sign_in">ورود به حساب</string>
+    <string name="action_offline_vault">شروع گاوصندوق آفلاین</string>
+    <string name="action_configure_server">نشانی سرور</string>
+
+    <!-- Server Endpoint Dialog -->
+    <string name="server_config_title">نشانی سرور کلودفلر ورکر</string>
+    <string name="server_config_desc">نشانی API ورکر کلودفلر PassAnder را تنظیم کنید.</string>
+    <string name="server_config_hint">https://passander.example.invalid</string>
+    <string name="action_save">ذخیره</string>
+    <string name="action_cancel">انصراف</string>
+
+    <!-- Registration & Login & Email Verification -->
+    <string name="register_title">ساخت حساب PassAnder</string>
+    <string name="register_subtitle">رمز حساب برای ورود به کلودفلر ورکرز است و هرگز به عنوان رمز اصلی گاوصندوق استفاده نمی‌شود.</string>
+    <string name="login_title">ورود به حساب</string>
+    <string name="login_subtitle">ابتدا نشست حساب خود را احراز هویت کنید و سپس گاوصندوق رمزنگاری‌شده را باز کنید.</string>
+    <string name="label_email">نشانی ایمیل</string>
+    <string name="label_account_password">رمز عبور حساب</string>
+    <string name="label_confirm_password">تکرار رمز عبور</string>
+    <string name="label_device_name">نام دستگاه</string>
+    <string name="label_totp_code">کد ۶ رقمی تایید دومرحله‌ای (در صورت فعال بودن)</string>
+    <string name="verify_email_title">تایید ایمیل</string>
+    <string name="verify_email_subtitle">کد تایید ارسال‌شده به %1$s را برای فعال‌سازی حساب وارد کنید.</string>
+    <string name="label_verification_token">کد تایید</string>
+    <string name="action_verify_email">تایید ایمیل</string>
+    <string name="action_resend_code">ارسال مجدد کد</string>
+    <string name="action_continue">ادامه</string>
+    <string name="action_back">بازگشت</string>
+    <string name="notice_account_vs_master">مهم: رمز حساب فقط برای ورود به سرور است. در مرحله بعد یک رمز اصلی مجزا تعیین می‌کنید.</string>
+
+    <!-- Master Password Setup & Vault Unlock -->
+    <string name="master_setup_title">تنظیم رمز اصلی</string>
+    <string name="master_setup_subtitle">کلید رمزنگاری به صورت محلی با Argon2id استخراج می‌شود و هرگز به کلودفلر ارسال نمی‌شود. در صورت فراموشی بدون دستگاه مجاز، داده‌ها غیرقابل بازیابی هستند.</string>
+    <string name="label_master_password">رمز اصلی گاوصندوق</string>
+    <string name="label_confirm_master_password">تکرار رمز اصلی</string>
+    <string name="master_strength_weak">ضعیف — حداقل ۱۲ کاراکتر با حروف و نمادهای ترکیبی انتخاب کنید</string>
+    <string name="master_strength_fair">متوسط — برای امنیت بالاتر طول رمز را افزایش دهید</string>
+    <string name="master_strength_strong">قوی — مقاوم برای استخراج کلید Argon2id</string>
+    <string name="action_initialize_vault">راه‌اندازی گاوصندوق دانشِ صفر</string>
+    <string name="unlock_title">باز کردن گاوصندوق</string>
+    <string name="unlock_subtitle">رمز اصلی را برای باز کردن کلید رمزنگاری گاوصندوق روی دستگاه وارد کنید.</string>
+    <string name="action_unlock_vault">باز کردن گاوصندوق</string>
+    <string name="action_unlock_biometric">باز کردن با اثر انگشت / چهره</string>
+    <string name="biometric_prompt_title">احراز هویت بیومتریک PassAnder</string>
+    <string name="biometric_prompt_subtitle">برای باز کردن کلید محافظت‌شده در Keystore تایید کنید</string>
+    <string name="biometric_prompt_negative">استفاده از رمز اصلی</string>
+    <string name="biometric_disclaimer">بیومتریک فقط کلید محلی Keystore را آزاد می‌کند؛ رمز اصلی همچنان پایه حفاظت دانشِ صفر است.</string>
+    <string name="biometric_unavailable_no_hardware">این دستگاه حسگر بیومتریک قوی ندارد. برای باز کردن گاوصندوق از رمز اصلی استفاده کنید.</string>
+    <string name="biometric_unavailable_none_enrolled">هیچ بیومتریک قدرتمندی ثبت نشده است. ابتدا در تنظیمات Android آن را ثبت کنید، با رمز اصلی گاوصندوق را باز کنید و سپس بازگشایی سریع بیومتریک را در تنظیمات فعال کنید.</string>
+    <string name="biometric_unavailable_security_update">برای استفاده از بازگشایی بیومتریک، به‌روزرسانی امنیتی دستگاه لازم است. از رمز اصلی استفاده کنید.</string>
+    <string name="biometric_unavailable_temporary">احراز هویت بیومتریک قوی موقتاً در دسترس نیست. از رمز اصلی استفاده کنید.</string>
+    <string name="biometric_not_configured">بازگشایی سریع بیومتریک پیکربندی نشده است. با رمز اصلی گاوصندوق را باز کنید و سپس آن را در تنظیمات فعال کنید.</string>
+    <string name="biometric_needs_reenrollment">بازگشایی سریع بیومتریک باید دوباره ثبت شود. با رمز اصلی گاوصندوق را باز و آن را در تنظیمات فعال کنید.</string>
+    <string name="biometric_auth_cancelled">احراز هویت بیومتریک لغو شد. گاوصندوق قفل باقی می‌ماند.</string>
+    <string name="biometric_auth_locked">بیومتریک موقتاً قفل شده است. بعداً دوباره تلاش کنید یا از رمز اصلی استفاده کنید.</string>
+    <string name="biometric_auth_locked_permanent">بیومتریک قفل شده است. با رمز اصلی وارد شوید و دوباره تلاش کنید.</string>
+    <string name="biometric_auth_error">احراز هویت بیومتریک انجام نشد. گاوصندوق قفل باقی می‌ماند.</string>
+    <string name="action_qr_pair_receive">اتصال با QR دستگاه مورد اعتماد</string>
+
+    <!-- Main Dashboard & Navigation -->
+    <string name="nav_dashboard">گاوصندوق</string>
+    <string name="nav_entries">رکوردها</string>
+    <string name="nav_security">امنیت</string>
+    <string name="nav_devices">دستگاه‌ها</string>
+    <string name="nav_settings">تنظیمات</string>
+    <string name="dashboard_search_placeholder">جستجوی رمزها، دامنه‌ها، برچسب‌ها و پوشه‌ها…</string>
+    <string name="dashboard_security_status">وضعیت امنیت گاوصندوق</string>
+    <string name="dashboard_status_protected">محافظت سرتاسری فعال</string>
+    <string name="dashboard_status_attention">نیازمند بررسی امنیتی</string>
+    <string name="dashboard_categories">دسته‌بندی‌ها</string>
+    <string name="dashboard_recent">ذخیره‌های اخیر</string>
+    <string name="dashboard_favorites">موارد برگزیده</string>
+    <string name="action_add_entry">رکورد جدید</string>
+    <string name="action_lock_now">قفل گاوصندوق</string>
+    <string name="action_sign_out">خروج از حساب</string>
+    <string name="action_emergency_lock">قفل اضطراری</string>
+    <string name="sync_status_synced">همگام‌سازی شده</string>
+    <string name="sync_status_offline">حالت آفلاین</string>
+    <string name="sync_status_pending">در انتظار همگام‌سازی (%1$d)</string>
+    <string name="sync_status_syncing">در حال همگام‌سازی…</string>
+    <string name="sync_status_conflict">تضاد همگام‌سازی</string>
+    <string name="action_sync_now">همگام‌سازی</string>
+    <string name="action_retry">تلاش مجدد</string>
+
+    <!-- Entry Types & Categories -->
+    <string name="type_website">وب‌سایت‌ها</string>
+    <string name="type_email">حساب‌های ایمیل</string>
+    <string name="type_gmail">حساب‌های جیمیل</string>
+    <string name="type_note">یادداشت‌های حساس</string>
+    <string name="type_recovery">کدهای بازیابی</string>
+    <string name="type_server">اطلاعات سرور</string>
+    <string name="type_api_key">کلیدهای API</string>
+    <string name="type_wifi">رمزهای وای‌فای</string>
+    <string name="type_custom">ورودی امن سفارشی</string>
+    <string name="all_entries">همه رکوردها</string>
+    <string name="folders_title">پوشه‌ها</string>
+    <string name="categories_title">دسته‌بندی‌ها</string>
+    <string name="search_results_title">نتایج جستجو</string>
+    <string name="empty_vault_title">گاوصندوق آماده است</string>
+    <string name="empty_vault_subtitle">اولین رکورد رمزنگاری‌شده خود را اضافه کنید. تمام داده‌ها با AES-256-GCM قفل می‌شوند.</string>
+
+    <!-- Entry Details & Editor -->
+    <string name="entry_details_title">جزئیات رکورد</string>
+    <string name="entry_create_title">ایجاد رکورد رمزنگاری‌شده</string>
+    <string name="entry_edit_title">ویرایش رکورد رمزنگاری‌شده</string>
+    <string name="label_title">عنوان</string>
+    <string name="label_entry_type">نوع رکورد</string>
+    <string name="label_username">نام کاربری / حساب</string>
+    <string name="label_secret">رمز عبور / کلید محرمانه</string>
+    <string name="label_host">وب‌سایت یا نشانی سرور</string>
+    <string name="label_folder">پوشه</string>
+    <string name="label_category">دسته‌بندی</string>
+    <string name="label_tags">برچسب‌ها (با ویرگول جدا کنید)</string>
+    <string name="label_notes">یادداشت‌های رمزنگاری‌شده</string>
+    <string name="label_favorite">افزودن به برگزیده‌ها</string>
+    <string name="label_created_at">تاریخ ایجاد</string>
+    <string name="label_updated_at">به‌روزرسانی</string>
+    <string name="action_copy_secret">کپی رمز</string>
+    <string name="action_copy_username">کپی نام کاربری</string>
+    <string name="action_toggle_visibility">نمایش یا مخفی‌سازی</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_edit">ویرایش</string>
+    <string name="clipboard_cleared_countdown">پاکسازی حافظه موقت در %1$d ثانیه</string>
+    <string name="clipboard_cleared_done">حافظه موقت پاکسازی شد</string>
+    <string name="copied_to_clipboard">کپی امن انجام شد. پس از ۳۰ ثانیه پاک می‌شود.</string>
+    <string name="conflict_banner_title">تضاد همگام‌سازی شناسایی شد</string>
+    <string name="conflict_banner_desc">این رکورد همزمان در دستگاه دیگری تغییر کرده است.</string>
+    <string name="action_keep_local">نگهداری نسخه این دستگاه</string>
+    <string name="action_keep_remote">استفاده از نسخه سرور</string>
+
+    <!-- Security Overview & Emergency Lock -->
+    <string name="security_overview_title">نمای کلی امنیت</string>
+    <string name="security_score_label">امتیاز ممیزی محلی</string>
+    <string name="security_duplicates">رمزهای تکراری</string>
+    <string name="security_weak">رمزهای ضعیف</string>
+    <string name="security_outdated">قدیمی (بیش از ۱۸۰ روز)</string>
+    <string name="security_audit_local_note">تمام بررسی‌های قدرت و تکرار رمز فقط روی دستگاه انجام می‌شود و هرگز به سرویس بیرونی ارسال نمی‌گردد.</string>
+    <string name="security_notifications_title">اعلان‌های امنیتی</string>
+    <string name="security_notifications_explanation">PassAnder هنگام اتصال، رویدادهای امنیتی حساب را به‌صورت دوره‌ای بررسی می‌کند. متن اعلان در صفحه قفل خصوصی است و تاریخچه برای بازبینی ذخیره می‌شود.</string>
+    <string name="security_notifications_channel">اعلان‌های امنیتی PassAnder</string>
+    <string name="security_notifications_channel_desc">هشدارهای خصوصی درباره رویدادهای امنیتی حساب.</string>
+    <string name="security_notification_title">اعلان امنیتی PassAnder</string>
+    <string name="security_notification_body">یک رویداد امنیتی در PassAnder موجود است. برای بازبینی برنامه را باز کنید.</string>
+    <string name="notification_permission_title">اعلان‌های امنیتی فعال شوند؟</string>
+    <string name="notification_permission_rationale">اعلان‌ها می‌توانند درباره ورود دستگاه جدید، باز شدن گاوصندوق و تغییرات امنیتی در دستگاه‌های دیگر هشدار دهند. رمزها، محتوای گاوصندوق و توکن‌ها هرگز نمایش داده نمی‌شوند. می‌توانید ادامه دهید؛ رویدادها در تاریخچه امنیتی ثبت می‌شوند.</string>
+    <string name="action_allow_notifications">ادامه</string>
+    <string name="action_not_now">اکنون نه</string>
+    <string name="notification_permission_required">دسترسی اعلان خاموش است. رویدادها در تاریخچه می‌مانند اما Android هشداری نمایش نمی‌دهد.</string>
+    <string name="action_open_app_settings">باز کردن تنظیمات Android</string>
+    <string name="notification_category_new_device">ورود دستگاه جدید</string>
+    <string name="notification_category_vault_unlock">باز شدن گاوصندوق در دستگاه‌های دیگر</string>
+    <string name="notification_category_new_item">موارد امن جدید</string>
+    <string name="notification_category_deletion">حذف موارد امن</string>
+    <string name="notification_category_bulk_delete">قفل امنیتی حذف گروهی</string>
+    <string name="security_event_history">تاریخچه رویدادهای امنیتی</string>
+    <string name="security_event_device">دستگاه: %1$s</string>
+    <string name="security_event_unread">خوانده‌نشده</string>
+    <string name="action_mark_read">علامت‌گذاری به‌عنوان خوانده‌شده</string>
+    <string name="security_cooldown_account_required">به‌دلیل فعالیت مشکوک در حذف، حساب موقتاً قفل شده است. پس از دوره امنیتی ۱۵ دقیقه‌ای دوباره وارد شوید.</string>
+    <string name="account_session_revoked">نشست حساب شما لغو شده است. برای ادامه دوباره وارد شوید.</string>
+    <string name="emergency_lock_title">قفل امنیتی اضطراری</string>
+    <string name="emergency_lock_desc">گاوصندوق محلی را فوراً قفل می‌کند، نشست‌های سرور و توکن‌ها را باطل می‌سازد و فرمان قفل را برای دستگاه‌های انتخاب‌شده ثبت می‌کند.</string>
+    <string name="emergency_lock_offline_note">توجه: دستگاه‌های آفلاین فرمان قفل فوری دریافت نمی‌کنند و هنگام اتصال بعدی به سرور قفل خواهند شد.</string>
+    <string name="action_trigger_emergency_lock">فعال‌سازی قفل اضطراری</string>
+
+    <!-- Device Management & QR Pairing -->
+    <string name="devices_title">دستگاه‌های مجاز</string>
+    <string name="device_current_badge">این دستگاه</string>
+    <string name="device_revoked_badge">لغو دسترسی</string>
+    <string name="device_access_active">دسترسی فعال</string>
+    <string name="device_platform_android">اندروید</string>
+    <string name="device_last_active">آخرین فعالیت: %1$s</string>
+    <string name="device_never_active">هرگز</string>
+    <string name="device_details">جزئیات</string>
+    <string name="device_hide_details">بستن جزئیات</string>
+    <string name="device_actions">عملیات دستگاه</string>
+    <string name="device_model">مدل: %1$s</string>
+    <string name="device_os_version">نسخه سیستم‌عامل: %1$s</string>
+    <string name="device_list_empty">دستگاهی برای نمایش وجود ندارد.</string>
+    <string name="action_revoke_device">لغو دسترسی</string>
+    <string name="action_remove_device">حذف از فهرست</string>
+    <string name="confirm_remove_device_title">حذف دستگاه لغوشده؟</string>
+    <string name="confirm_remove_device_message">دستگاه «%1$s» از این فهرست حذف شود؟ فقط دستگاهی که دسترسی آن قبلاً لغو شده پنهان می‌شود؛ دسترسی دیگری لغو یا سابقه امنیتی حذف نمی‌شود.</string>
+    <string name="device_revoke_success">دسترسی دستگاه لغو شد.</string>
+    <string name="device_revoke_failed">لغو دسترسی دستگاه انجام نشد. اتصال را بررسی و دوباره تلاش کنید.</string>
+    <string name="device_remove_success">دستگاه لغوشده از فهرست حذف شد.</string>
+    <string name="device_remove_failed">حذف دستگاه انجام نشد. اتصال را بررسی و دوباره تلاش کنید.</string>
+    <string name="device_refresh_failed">فهرست دستگاه‌ها تازه نشد. اتصال را بررسی و دوباره تلاش کنید.</string>
+    <string name="action_authorize_via_qr">تایید دستگاه جدید (QR)</string>
+    <string name="qr_show_title">جفت‌سازی این دستگاه</string>
+    <string name="qr_show_desc">این کد QR موقت X25519 را با یک دستگاه باز و مورد اعتماد PassAnder اسکن کنید. هیچ کلید متنی در QR وجود ندارد.</string>
+    <string name="qr_scan_title">اسکن QR دستگاه جدید</string>
+    <string name="qr_scan_desc">دوربین را روی کد QR دستگاه جدید بگیرید یا شناسه جفت‌سازی را وارد کنید.</string>
+    <string name="label_pairing_payload">رشته جفت‌سازی</string>
+    <string name="action_approve_pairing">رمزنگاری و تایید انتقال کلید</string>
+
+    <!-- 2FA TOTP, Support, Account, Language, About -->
+    <string name="totp_title">تایید دومرحله‌ای (TOTP)</string>
+    <string name="totp_desc">افزودن کد اصالت‌سنج RFC 6238 برای ورود به حساب کلودفلر.</string>
+    <string name="totp_enabled_badge">تایید دومرحله‌ای فعال</string>
+    <string name="totp_disabled_badge">تایید دومرحله‌ای غیرفعال</string>
+    <string name="action_enable_totp">ساخت کلید TOTP</string>
+    <string name="action_confirm_totp">تایید و فعال‌سازی</string>
+    <string name="action_disable_totp">غیرفعال‌سازی</string>
+
+    <string name="support_title">تیکت پشتیبانی حساب</string>
+    <string name="support_notice">سیاست دانشِ صفر: پشتیبانی فقط مالکیت حساب و دسترسی ورود را بررسی می‌کند و هرگز به رمز اصلی یا رمزگشایی گاوصندوق دسترسی ندارد.</string>
+    <string name="label_support_subject">موضوع</string>
+    <string name="label_support_category">دسته‌بندی مشکل</string>
+    <string name="label_support_description">توضیحات</string>
+    <string name="action_submit_ticket">ارسال تیکت پشتیبانی</string>
+
+    <string name="settings_title">تنظیمات و حساب</string>
+    <string name="account_settings_title">تنظیمات حساب و امنیت</string>
+    <string name="language_settings_title">زبان و جهت چیدمان</string>
+    <string name="theme_settings_title">ظاهر برنامه</string>
+    <string name="theme_dark">تیره ابسیدین</string>
+    <string name="theme_light">روشن تیتانیوم</string>
+    <string name="theme_system">پیش‌فرض سیستم</string>
+    <string name="lang_english">English (LTR)</string>
+    <string name="lang_persian">فارسی (راست‌به‌چپ RTL)</string>
+    <string name="auto_lock_title">زمان قفل خودکار</string>
+    <string name="biometric_toggle_title">بازگشایی سریع بیومتریک</string>
+    <string name="change_master_title">تغییر رمز اصلی</string>
+    <string name="change_master_desc">کلید گاوصندوق با نمک جدید Argon2id بازپوشانی می‌شود بدون نیاز به رمزنگاری مجدد تمام رکوردها.</string>
+    <string name="about_title">درباره PassAnder</string>
+    <string name="about_creator">توسعه‌یافته توسط پروژه الکس (Alex Project)</string>
+    <string name="about_license">متن‌باز — مجوز MIT</string>
+    <string name="about_crypto_stack">Argon2id (BouncyCastle 1.79) • HKDF-SHA-256 • AES-256-GCM • جفت‌سازی X25519 • Android Keystore</string>
+    <string name="about_audit_note">شفافیت امنیتی: PassAnder از الگوریتم‌های استاندارد استفاده می‌کند. ممیزی امنیتی مستقل شخص ثالث هنوز انجام نشده است.</string>
+
+    <!-- Errors -->
+    <string name="error_invalid_master_password">رمز اصلی نادرست است. بازگشایی کلید ناموفق بود.</string>
+    <string name="error_passwords_mismatch">رمزهای عبور یکسان نیستند.</string>
+    <string name="error_invalid_email">لطفاً یک ایمیل معتبر وارد کنید.</string>
+    <string name="error_network_offline">ارتباط با سرور برقرار نشد. تغییرات به صورت رمزنگاری‌شده در دستگاه ذخیره و هنگام اتصال همگام می‌شوند.</string>
+    <string name="error_generic">عملیات به صورت ایمن متوقف شد بدون افشای داده‌های حساس.</string>
+</resources>

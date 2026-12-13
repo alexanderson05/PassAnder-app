@@ -1,0 +1,6 @@
+{
+  "name": "PassAnder",
+  "description": "Zero-knowledge end-to-end encrypted Android password vault by Alex Project. Your Password. Always Safe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

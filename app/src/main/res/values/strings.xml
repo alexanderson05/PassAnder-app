@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PassAnder</string>
+    <string name="brand_creator">Alex Project</string>
+    <string name="brand_tagline">Your Password. Always Safe.</string>
+    <string name="brand_zero_knowledge_badge">ZERO-KNOWLEDGE VAULT</string>
+
+    <!-- Onboarding & Welcome -->
+    <string name="welcome_title">Your Password. Always Safe.</string>
+    <string name="welcome_subtitle">Zero-knowledge encryption built on-device. Your Master Password and decryption keys never leave your hardware.</string>
+    <string name="welcome_pillar_1_title">Split Authentication</string>
+    <string name="welcome_pillar_1_desc">Cloudflare account login is strictly separated from your local Master Password vault key.</string>
+    <string name="welcome_pillar_2_title">Argon2id + AES-256-GCM</string>
+    <string name="welcome_pillar_2_desc">Every credential is authenticated and encrypted on your phone before synchronization.</string>
+    <string name="welcome_pillar_3_title">No Server Recovery Trapdoor</string>
+    <string name="welcome_pillar_3_desc">Only your Master Password or an authorized trusted device can unlock your vault.</string>
+    <string name="action_create_account">Create Cloud Account</string>
+    <string name="action_sign_in">Sign In to Account</string>
+    <string name="action_offline_vault">Start Offline-Only Vault</string>
+    <string name="action_configure_server">Server Endpoint</string>
+
+    <!-- Server Endpoint Dialog -->
+    <string name="server_config_title">Cloudflare Worker Endpoint</string>
+    <string name="server_config_desc">Configure your self-hosted or production PassAnder Cloudflare Worker API URL.</string>
+    <string name="server_config_hint">https://passander.example.invalid</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Registration & Login & Email Verification -->
+    <string name="register_title">Create PassAnder Account</string>
+    <string name="register_subtitle">Your Account Password authenticates with Cloudflare Workers and is never used as your vault Master Password.</string>
+    <string name="login_title">Account Sign In</string>
+    <string name="login_subtitle">Authenticate your account session before unlocking your encrypted local vault.</string>
+    <string name="label_email">Email Address</string>
+    <string name="label_account_password">Account Password</string>
+    <string name="label_confirm_password">Confirm Password</string>
+    <string name="label_device_name">Device Name</string>
+    <string name="label_totp_code">6-Digit 2FA Code (if enabled)</string>
+    <string name="verify_email_title">Verify Your Email</string>
+    <string name="verify_email_subtitle">Enter the verification code sent to %1$s to activate your account.</string>
+    <string name="label_verification_token">Verification Token</string>
+    <string name="action_verify_email">Verify Email</string>
+    <string name="action_resend_code">Resend Verification</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_back">Back</string>
+    <string name="notice_account_vs_master">Important: Account Password is for server login only. You will set a separate Master Password next.</string>
+
+    <!-- Master Password Setup & Vault Unlock -->
+    <string name="master_setup_title">Set Master Password</string>
+    <string name="master_setup_subtitle">Derives your Key Encryption Key locally with Argon2id. Never transmitted to Cloudflare. If forgotten with no authorized device, vault data cannot be decrypted.</string>
+    <string name="label_master_password">Master Password</string>
+    <string name="label_confirm_master_password">Confirm Master Password</string>
+    <string name="master_strength_weak">Weak — use at least 12 characters with mixed classes</string>
+    <string name="master_strength_fair">Fair — add length or symbols for stronger protection</string>
+    <string name="master_strength_strong">Strong — resilient Argon2id key derivation</string>
+    <string name="action_initialize_vault">Initialize Zero-Knowledge Vault</string>
+    <string name="unlock_title">Unlock Vault</string>
+    <string name="unlock_subtitle">Enter your Master Password to unwrap the Vault Encryption Key locally.</string>
+    <string name="action_unlock_vault">Unlock Vault</string>
+    <string name="action_unlock_biometric">Unlock with Biometrics</string>
+    <string name="biometric_prompt_title">PassAnder Biometric Unlock</string>
+    <string name="biometric_prompt_subtitle">Authenticate to unwrap your Keystore-protected vault key</string>
+    <string name="biometric_prompt_negative">Use Master Password</string>
+    <string name="biometric_disclaimer">Biometrics unlock locally protected Keystore keys; Master Password remains the root of zero-knowledge protection.</string>
+    <string name="biometric_unavailable_no_hardware">This device has no strong biometric sensor. Use your Master Password to unlock.</string>
+    <string name="biometric_unavailable_none_enrolled">No strong biometric is enrolled. Add one in Android Settings, unlock with your Master Password, then enable Bio Quick Unlock in Settings.</string>
+    <string name="biometric_unavailable_security_update">A device security update is required before biometric unlock is available. Use your Master Password.</string>
+    <string name="biometric_unavailable_temporary">Strong biometric authentication is temporarily unavailable. Use your Master Password.</string>
+    <string name="biometric_not_configured">Bio Quick Unlock is not configured. Unlock with your Master Password, then enable it in Settings.</string>
+    <string name="biometric_needs_reenrollment">Bio Quick Unlock needs to be enrolled again. Unlock with your Master Password and enable it in Settings.</string>
+    <string name="biometric_auth_cancelled">Biometric authentication was cancelled. The Vault remains locked.</string>
+    <string name="biometric_auth_locked">Biometrics are temporarily locked. Try again later or use your Master Password.</string>
+    <string name="biometric_auth_locked_permanent">Biometrics are locked. Unlock with your Master Password and try again.</string>
+    <string name="biometric_auth_error">Biometric authentication failed. The Vault remains locked.</string>
+    <string name="action_qr_pair_receive">Pair via Trusted Device QR</string>
+
+    <!-- Main Dashboard & Navigation -->
+    <string name="nav_dashboard">Vault</string>
+    <string name="nav_entries">Entries</string>
+    <string name="nav_security">Security</string>
+    <string name="nav_devices">Devices</string>
+    <string name="nav_settings">Settings</string>
+    <string name="dashboard_search_placeholder">Search passwords, hosts, tags, folders…</string>
+    <string name="dashboard_security_status">Vault Security Status</string>
+    <string name="dashboard_status_protected">End-to-End Protected</string>
+    <string name="dashboard_status_attention">Attention Recommended</string>
+    <string name="dashboard_categories">Categories</string>
+    <string name="dashboard_recent">Recently Saved</string>
+    <string name="dashboard_favorites">Pinned Favorites</string>
+    <string name="action_add_entry">New Entry</string>
+    <string name="action_lock_now">Lock Vault</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_emergency_lock">Emergency Lock</string>
+    <string name="sync_status_synced">Synced</string>
+    <string name="sync_status_offline">Offline Mode</string>
+    <string name="sync_status_pending">Pending Sync (%1$d)</string>
+    <string name="sync_status_syncing">Synchronizing…</string>
+    <string name="sync_status_conflict">Conflict Detected</string>
+    <string name="action_sync_now">Sync Now</string>
+    <string name="action_retry">Retry</string>
+
+    <!-- Entry Types & Categories -->
+    <string name="type_website">Website Credentials</string>
+    <string name="type_email">Email Accounts</string>
+    <string name="type_gmail">Gmail Accounts</string>
+    <string name="type_note">Sensitive Notes</string>
+    <string name="type_recovery">Recovery Codes</string>
+    <string name="type_server">Server Credentials</string>
+    <string name="type_api_key">API Keys</string>
+    <string name="type_wifi">Wi-Fi Passwords</string>
+    <string name="type_custom">Custom Secure Entries</string>
+    <string name="all_entries">All Entries</string>
+    <string name="folders_title">Folders</string>
+    <string name="categories_title">Categories</string>
+    <string name="search_results_title">Search Results</string>
+    <string name="empty_vault_title">Your Vault Is Ready</string>
+    <string name="empty_vault_subtitle">Create your first encrypted entry. Everything is sealed with AES-256-GCM before leaving memory.</string>
+
+    <!-- Entry Details & Editor -->
+    <string name="entry_details_title">Entry Details</string>
+    <string name="entry_create_title">Create Encrypted Entry</string>
+    <string name="entry_edit_title">Edit Encrypted Entry</string>
+    <string name="label_title">Title</string>
+    <string name="label_entry_type">Entry Type</string>
+    <string name="label_username">Username / Account</string>
+    <string name="label_secret">Password / Secret</string>
+    <string name="label_host">Website or Host Address</string>
+    <string name="label_folder">Folder</string>
+    <string name="label_category">Category</string>
+    <string name="label_tags">Tags (comma separated)</string>
+    <string name="label_notes">Encrypted Notes</string>
+    <string name="label_favorite">Pin to Favorites</string>
+    <string name="label_created_at">Created</string>
+    <string name="label_updated_at">Updated</string>
+    <string name="action_copy_secret">Copy Secret</string>
+    <string name="action_copy_username">Copy Username</string>
+    <string name="action_toggle_visibility">Toggle visibility</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="clipboard_cleared_countdown">Clipboard clears in %1$ds</string>
+    <string name="clipboard_cleared_done">Clipboard scrubbed</string>
+    <string name="copied_to_clipboard">Copied securely. Auto-clears in 30s.</string>
+    <string name="conflict_banner_title">Sync Conflict Detected</string>
+    <string name="conflict_banner_desc">This record was modified on another device while offline.</string>
+    <string name="action_keep_local">Keep This Device</string>
+    <string name="action_keep_remote">Use Server Version</string>
+
+    <!-- Security Overview & Emergency Lock -->
+    <string name="security_overview_title">Security Overview</string>
+    <string name="security_score_label">Local Audit Score</string>
+    <string name="security_duplicates">Duplicate Passwords</string>
+    <string name="security_weak">Weak Passwords</string>
+    <string name="security_outdated">Outdated (&gt;180 days)</string>
+    <string name="security_audit_local_note">All password strength and reuse checks execute strictly on-device. Secrets are never sent to external check APIs.</string>
+    <string name="security_notifications_title">Security notifications</string>
+    <string name="security_notifications_explanation">PassAnder checks for account security events periodically while online. Notification text is kept private on the lock screen; event history is stored locally for review.</string>
+    <string name="security_notifications_channel">PassAnder security notices</string>
+    <string name="security_notifications_channel_desc">Privacy-safe alerts about account security events.</string>
+    <string name="security_notification_title">PassAnder security notice</string>
+    <string name="security_notification_body">A security event is available in PassAnder. Open the app to review it.</string>
+    <string name="notification_permission_title">Allow security notifications?</string>
+    <string name="notification_permission_rationale">Notifications can alert you about account access, Vault unlocks, secure-item changes, and security lockouts on your other devices. They never show passwords, Vault contents, or tokens. You can continue without notifications; events remain recorded in your security history.</string>
+    <string name="action_allow_notifications">Continue</string>
+    <string name="action_not_now">Not now</string>
+    <string name="notification_permission_required">Notification permission is off. Security events remain in history, but Android will not display alerts.</string>
+    <string name="action_open_app_settings">Open Android settings</string>
+    <string name="notification_category_new_device">New device sign-ins</string>
+    <string name="notification_category_vault_unlock">Vault unlocks on other devices</string>
+    <string name="notification_category_new_item">New secure items</string>
+    <string name="notification_category_deletion">Secure item deletions</string>
+    <string name="notification_category_bulk_delete">Critical deletion lockouts</string>
+    <string name="security_event_history">Security event history</string>
+    <string name="security_event_device">Device: %1$s</string>
+    <string name="security_event_unread">Unread</string>
+    <string name="action_mark_read">Mark as read</string>
+    <string name="security_cooldown_account_required">Account temporarily locked due to suspicious deletion activity. Sign in again after the 15-minute security cooldown.</string>
+    <string name="account_session_revoked">Your account session was revoked. Sign in again to continue.</string>
+    <string name="emergency_lock_title">Emergency Security Lock</string>
+    <string name="emergency_lock_desc">Immediately locks the local vault, revokes server sessions and refresh tokens, and queues remote lock commands for selected devices.</string>
+    <string name="emergency_lock_offline_note">Note: Offline devices cannot receive an immediate remote-lock command; they will lock automatically upon next server contact.</string>
+    <string name="action_trigger_emergency_lock">Activate Emergency Lock</string>
+
+    <!-- Device Management & QR Pairing -->
+    <string name="devices_title">Authorized Devices</string>
+    <string name="device_current_badge">This Device</string>
+    <string name="device_revoked_badge">Revoked</string>
+    <string name="device_access_active">Access active</string>
+    <string name="device_platform_android">Android</string>
+    <string name="device_last_active">Last active: %1$s</string>
+    <string name="device_never_active">Never</string>
+    <string name="device_details">Details</string>
+    <string name="device_hide_details">Hide details</string>
+    <string name="device_actions">Device actions</string>
+    <string name="device_model">Model: %1$s</string>
+    <string name="device_os_version">OS version: %1$s</string>
+    <string name="device_list_empty">No devices to show.</string>
+    <string name="action_revoke_device">Revoke Access</string>
+    <string name="action_remove_device">Remove from list</string>
+    <string name="confirm_remove_device_title">Remove revoked device?</string>
+    <string name="confirm_remove_device_message">Remove %1$s from this list? This only hides the already-revoked device. It does not revoke access or delete security history.</string>
+    <string name="device_revoke_success">Device access revoked.</string>
+    <string name="device_revoke_failed">Could not revoke device access. Check your connection and try again.</string>
+    <string name="device_remove_success">Revoked device removed from the list.</string>
+    <string name="device_remove_failed">Could not remove the device. Check your connection and try again.</string>
+    <string name="device_refresh_failed">Could not refresh devices. Check your connection and try again.</string>
+    <string name="action_authorize_via_qr">Authorize New Device (QR)</string>
+    <string name="qr_show_title">Pair This Device</string>
+    <string name="qr_show_desc">Scan this short-lived X25519 public pairing code from an already unlocked PassAnder device. No plaintext keys are in the QR code.</string>
+    <string name="qr_scan_title">Scan New Device QR</string>
+    <string name="qr_scan_desc">Point the camera at the new device QR or paste the encrypted pairing URI below.</string>
+    <string name="label_pairing_payload">Pairing URI Payload</string>
+    <string name="action_approve_pairing">Encrypt &amp; Approve Key Transfer</string>
+
+    <!-- 2FA TOTP, Support, Account, Language, About -->
+    <string name="totp_title">Two-Factor Authentication (TOTP)</string>
+    <string name="totp_desc">Add RFC 6238 authenticator verification for Cloudflare account sign-in.</string>
+    <string name="totp_enabled_badge">2FA Enabled</string>
+    <string name="totp_disabled_badge">2FA Disabled</string>
+    <string name="action_enable_totp">Generate TOTP Secret</string>
+    <string name="action_confirm_totp">Verify &amp; Activate 2FA</string>
+    <string name="action_disable_totp">Disable 2FA</string>
+
+    <string name="support_title">Account Support Tickets</string>
+    <string name="support_notice">Zero-knowledge policy: Support can verify account ownership and assist with account access only. Support can never decrypt your vault or recover your Master Password.</string>
+    <string name="label_support_subject">Subject</string>
+    <string name="label_support_category">Issue Category</string>
+    <string name="label_support_description">Description</string>
+    <string name="action_submit_ticket">Submit Support Ticket</string>
+
+    <string name="settings_title">Settings &amp; Account</string>
+    <string name="account_settings_title">Account &amp; Vault Security</string>
+    <string name="language_settings_title">Language &amp; Direction</string>
+    <string name="theme_settings_title">Appearance</string>
+    <string name="theme_dark">Obsidian Dark</string>
+    <string name="theme_light">Titanium Light</string>
+    <string name="theme_system">System Default</string>
+    <string name="lang_english">English (LTR)</string>
+    <string name="lang_persian">فارسی / Persian (RTL)</string>
+    <string name="auto_lock_title">Auto-Lock Timeout</string>
+    <string name="biometric_toggle_title">Biometric Quick Unlock</string>
+    <string name="change_master_title">Change Master Password</string>
+    <string name="change_master_desc">Re-wraps your Vault Encryption Key using a fresh Argon2id salt without re-encrypting every record.</string>
+    <string name="about_title">About PassAnder</string>
+    <string name="about_creator">Created by Alex Project</string>
+    <string name="about_license">Open Source — MIT License</string>
+    <string name="about_crypto_stack">Argon2id (BouncyCastle 1.79) • HKDF-SHA-256 • AES-256-GCM • X25519 Ephemeral Pairing • Android Keystore</string>
+    <string name="about_audit_note">Security transparency: PassAnder uses standard, audited cryptographic primitives. Independent third-party security audit status: Not yet completed.</string>
+
+    <!-- Errors -->
+    <string name="error_invalid_master_password">Incorrect Master Password. Key unwrapping failed.</string>
+    <string name="error_passwords_mismatch">Passwords do not match.</string>
+    <string name="error_invalid_email">Please enter a valid email address.</string>
+    <string name="error_network_offline">Server unreachable. Changes remain encrypted locally and will sync when connected.</string>
+    <string name="error_generic">Operation failed safely without exposing sensitive data.</string>
+</resources>

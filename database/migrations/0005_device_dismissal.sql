@@ -1,0 +1,2 @@
+ALTER TABLE devices
+    ADD COLUMN is_dismissed INTEGER NOT NULL DEFAULT 0;
