@@ -2,6 +2,7 @@ package com.example.data.repository
 
 import android.content.Context
 import android.os.Build
+import androidx.room.withTransaction
 import com.example.crypto.AndroidKeystoreDataProtector
 import com.example.crypto.BiometricWrappedVek
 import com.example.crypto.EncryptedEnvelope
@@ -872,60 +873,65 @@ class VaultRepository(
             val vek = inMemoryVek ?: throw ZeroKnowledgeException("Vault is locked")
             val now = System.currentTimeMillis()
 
-            val existingEntity = existingId?.let { dao.getEntryById(uid, it) }
-            val existingPayload = existingEntity?.let {
-                val env = json.decodeFromString<EncryptedEnvelope>(it.encryptedEnvelopeJson)
-                val pt = PassAnderCryptoEngine.decryptPayload(vek, env, it.id, it.version)
-                val decoded = try {
-                    json.decodeFromString<VaultEntryPayload>(String(pt, StandardCharsets.UTF_8))
-                } finally {
-                    pt.fill(0)
-                }
-                decoded
-            }
-
             val entryId = existingId ?: "ent_${UUID.randomUUID()}"
-            val nextCryptoVersion = (existingEntity?.version ?: 0) + 1
-            val preservedSyncedVersion = existingEntity?.syncedVersion ?: 0
-            val passwordChanged = existingPayload == null || existingPayload.secret != secret
+            db.withTransaction {
+                val existingEntity = existingId?.let { id ->
+                    dao.getEntryById(uid, id)?.takeUnless { it.deleted }
+                        ?: throw NoSuchElementException("Entry not found")
+                }
+                val existingPayload = existingEntity?.let {
+                    val env = json.decodeFromString<EncryptedEnvelope>(it.encryptedEnvelopeJson)
+                    val pt = PassAnderCryptoEngine.decryptPayload(vek, env, it.id, it.version)
+                    val decoded = try {
+                        json.decodeFromString<VaultEntryPayload>(String(pt, StandardCharsets.UTF_8))
+                    } finally {
+                        pt.fill(0)
+                    }
+                    decoded
+                }
 
-            val payload = VaultEntryPayload(
-                id = entryId,
-                entryType = entryType,
-                title = title.trim(),
-                username = username.trim(),
-                secret = secret,
-                host = host.trim(),
-                notes = notes,
-                folder = folder.ifBlank { "Personal" },
-                category = category.ifBlank { entryType.name },
-                tags = tags.map { it.trim() }.filter { it.isNotEmpty() }.distinct(),
-                isFavorite = isFavorite,
-                createdAt = existingPayload?.createdAt ?: now,
-                updatedAt = now,
-                passwordUpdatedAt = if (passwordChanged) now else existingPayload.passwordUpdatedAt
-            )
+                val nextCryptoVersion = (existingEntity?.version ?: 0) + 1
+                val preservedSyncedVersion = existingEntity?.syncedVersion ?: 0
+                val passwordChanged = existingPayload == null || existingPayload.secret != secret
 
-            val plaintext = json.encodeToString(payload).toByteArray(StandardCharsets.UTF_8)
-            val envelope = try {
-                PassAnderCryptoEngine.encryptPayload(vek, entryId, nextCryptoVersion, plaintext)
-            } finally {
-                plaintext.fill(0)
+                val payload = VaultEntryPayload(
+                    id = entryId,
+                    entryType = entryType,
+                    title = if (title == existingPayload?.title) title else title.trim(),
+                    username = if (username == existingPayload?.username) username else username.trim(),
+                    secret = secret,
+                    host = if (host == existingPayload?.host) host else host.trim(),
+                    notes = notes,
+                    folder = if (folder == existingPayload?.folder) folder else folder.ifBlank { "Personal" },
+                    category = if (category == existingPayload?.category) category else category.ifBlank { entryType.name },
+                    tags = if (tags == existingPayload?.tags) tags else tags.map { it.trim() }.filter { it.isNotEmpty() }.distinct(),
+                    isFavorite = isFavorite,
+                    createdAt = existingPayload?.createdAt ?: now,
+                    updatedAt = now,
+                    passwordUpdatedAt = if (passwordChanged) now else existingPayload.passwordUpdatedAt
+                )
+
+                val plaintext = json.encodeToString(payload).toByteArray(StandardCharsets.UTF_8)
+                val envelope = try {
+                    PassAnderCryptoEngine.encryptPayload(vek, entryId, nextCryptoVersion, plaintext)
+                } finally {
+                    plaintext.fill(0)
+                }
+
+                val entity = EncryptedVaultEntryEntity(
+                    id = entryId,
+                    userId = uid,
+                    version = nextCryptoVersion,
+                    encryptedEnvelopeJson = json.encodeToString(envelope),
+                    deleted = false,
+                    syncStatus = if (prefs.offlineOnlyMode) SyncStatus.SYNCED else SyncStatus.PENDING_UPLOAD,
+                    updatedAt = now,
+                    syncedVersion = preservedSyncedVersion
+                )
+                dao.upsertEntry(entity)
             }
-
-            val entity = EncryptedVaultEntryEntity(
-                id = entryId,
-                userId = uid,
-                version = nextCryptoVersion,
-                encryptedEnvelopeJson = json.encodeToString(envelope),
-                deleted = false,
-                syncStatus = if (prefs.offlineOnlyMode) SyncStatus.SYNCED else SyncStatus.PENDING_UPLOAD,
-                updatedAt = now,
-                syncedVersion = preservedSyncedVersion
-            )
-            dao.upsertEntry(entity)
             refreshDecryptedEntriesFromRoom(uid, vek)
-            if (existingEntity == null) {
+            if (existingId == null) {
                 recordLocalEvent(uid, "VAULT_ITEM_CREATED", "A new secure item was added.")
             }
 

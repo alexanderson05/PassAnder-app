@@ -35,6 +35,15 @@ import com.example.ui.screens.WelcomeOnboardingScreen
 import com.example.ui.screens.VaultUnlockScreen
 import com.example.ui.theme.PassAnderTheme
 import com.example.ui.viewmodel.PassAnderUiState
+import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performTextReplacement
+import com.example.domain.model.SyncStatus
+import com.example.ui.screens.EntryEditorScreen
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -49,6 +58,132 @@ class PassAnderUiRobolectricTest {
 
     @get:Rule
     val composeRule = createComposeRule()
+
+
+    @Test
+    fun editorLoadsEveryFieldAndSavesAgainstTheRouteId() {
+        val existing = VaultEntry(
+            id = "offline-demo-entry",
+            entryType = EntryType.CUSTOM,
+            title = "Original demo",
+            username = "demo@example.invalid",
+            secret = "Synthetic-secret-only",
+            host = "example.invalid",
+            notes = "Demo notes",
+            folder = "Demo Folder",
+            category = "Demo Category",
+            tags = listOf("travel, demo", "sample"),
+            isFavorite = true,
+            createdAt = 123L,
+            updatedAt = 456L,
+            passwordUpdatedAt = 123L,
+            version = 1,
+            syncStatus = SyncStatus.SYNCED
+        )
+        val load = CompletableDeferred<Result<VaultEntry>>()
+        var requestedId: String? = null
+        var saved: VaultEntry? = null
+        composeRule.setContent {
+            PassAnderTheme(themeMode = AppThemeMode.DARK, language = AppLanguage.ENGLISH) {
+                EntryEditorScreen(
+                    entryId = existing.id,
+                    loadEntry = { id ->
+                        requestedId = id
+                        load.await()
+                    },
+                    isSaving = false,
+                    errorMessage = null,
+                    onBack = {},
+                    onSave = { id, type, title, user, secret, host, notes, folder, category, tags, favorite ->
+                        assertEquals(existing.id, id)
+                        saved = existing.copy(
+                            entryType = type,
+                            title = title,
+                            username = user,
+                            secret = secret,
+                            host = host,
+                            notes = notes,
+                            folder = folder,
+                            category = category,
+                            tags = tags,
+                            isFavorite = favorite
+                        )
+                    }
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Edit Encrypted Entry").assertIsDisplayed()
+        composeRule.onAllNodesWithTag("editor_save_button").assertCountEquals(0)
+        assertEquals(existing.id, requestedId)
+        load.complete(Result.success(existing))
+        composeRule.onNodeWithText("Custom Secure Entries").performScrollTo().assertIsSelected()
+        composeRule.onNodeWithContentDescription("Toggle visibility").performScrollTo().performClick()
+        for (value in listOf(
+            existing.title, existing.username, existing.secret, existing.host, existing.notes,
+            existing.folder, existing.category, existing.tags.joinToString(", ")
+        )) {
+            composeRule.onNode(hasSetTextAction() and hasText(value)).performScrollTo().assertIsDisplayed()
+        }
+        composeRule.onNode(isToggleable()).performScrollTo().assertIsOn()
+        composeRule.onNode(hasSetTextAction() and hasText(existing.title)).performTextReplacement("Updated demo")
+        composeRule.onNodeWithTag("editor_save_button").performScrollTo().performClick()
+
+        assertEquals(existing.copy(title = "Updated demo"), saved)
+    }
+
+    @Test
+    fun missingEditCannotSaveAndCancelDoesNotSubmitBeforeCreating() {
+        val existing = demoEntryForEditor()
+        var editorOpen by mutableStateOf(true)
+        var routeId by mutableStateOf<String?>("missing-demo")
+        val saves = mutableListOf<Pair<String?, String>>()
+        composeRule.setContent {
+            if (editorOpen) {
+                PassAnderTheme(themeMode = AppThemeMode.DARK, language = AppLanguage.ENGLISH) {
+                    EntryEditorScreen(
+                        entryId = routeId,
+                        loadEntry = { id ->
+                            if (id == existing.id) Result.success(existing)
+                            else Result.failure(NoSuchElementException())
+                        },
+                        isSaving = false,
+                        errorMessage = null,
+                        onBack = { editorOpen = false },
+                        onSave = { id, _, title, _, _, _, _, _, _, _, _ -> saves += id to title }
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("Retry").assertIsDisplayed()
+        composeRule.onAllNodesWithTag("editor_save_button").assertCountEquals(0)
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.runOnIdle {
+            routeId = existing.id
+            editorOpen = true
+        }
+        composeRule.onNode(hasSetTextAction() and hasText(existing.title))
+            .performScrollTo().performTextReplacement("Unsaved draft")
+        composeRule.onNodeWithContentDescription("Back").performScrollTo().performClick()
+        composeRule.runOnIdle {
+            assertTrue(saves.isEmpty())
+            routeId = null
+            editorOpen = true
+        }
+        composeRule.onNodeWithText("Create Encrypted Entry").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Unsaved draft").assertCountEquals(0)
+        composeRule.onNode(hasSetTextAction() and hasText("Title")).performScrollTo().performTextInput("Separate demo")
+        composeRule.onNodeWithTag("editor_save_button").performScrollTo().performClick()
+        assertEquals(listOf(null to "Separate demo"), saves)
+    }
+
+    private fun demoEntryForEditor() = VaultEntry(
+        id = "existing-demo", entryType = EntryType.CUSTOM, title = "Original demo",
+        username = "", secret = "", host = "", notes = "", folder = "Personal", category = "General",
+        tags = emptyList(), isFavorite = false, createdAt = 1L, updatedAt = 1L, passwordUpdatedAt = 1L,
+        version = 1, syncStatus = SyncStatus.SYNCED
+    )
 
     @Test
     fun `welcome onboarding renders PassAnder brand and toggles LTR to Persian RTL`() {

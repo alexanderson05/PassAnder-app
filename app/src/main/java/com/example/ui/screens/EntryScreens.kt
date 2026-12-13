@@ -1,6 +1,7 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -23,6 +24,7 @@ import com.example.ui.components.PassAnderIcons
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -34,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -322,9 +325,13 @@ private fun DetailCopyCard(label: String, value: String, onCopy: () -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun EntryEditorScreen(
-    existingEntry: VaultEntry?,
+    entryId: String?,
+    loadEntry: suspend (String) -> Result<VaultEntry>,
+    isSaving: Boolean,
+    errorMessage: String?,
     onBack: () -> Unit,
     onSave: (
+        existingId: String?,
         entryType: EntryType,
         title: String,
         username: String,
@@ -333,10 +340,37 @@ fun EntryEditorScreen(
         notes: String,
         folder: String,
         category: String,
-        tagsRaw: String,
+        tags: List<String>,
         isFavorite: Boolean
     ) -> Unit
 ) {
+    var loadedEntry by remember(entryId) { mutableStateOf<Result<VaultEntry>?>(null) }
+    var retry by remember(entryId) { mutableStateOf(0) }
+    LaunchedEffect(entryId, retry) {
+        if (entryId != null) loadedEntry = loadEntry(entryId)
+    }
+    val existingEntry = loadedEntry?.getOrNull()?.takeIf { it.id == entryId }
+    if (entryId != null && existingEntry == null) {
+        PassAnderAtmosphereBackground {
+            Column(Modifier.fillMaxSize()) {
+                PassAnderTopBar(title = stringResource(R.string.entry_edit_title), onBack = onBack)
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    if (loadedEntry == null) {
+                        CircularProgressIndicator()
+                    } else {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(stringResource(R.string.error_generic), color = MaterialTheme.colorScheme.error)
+                            OutlinedButton(onClick = { loadedEntry = null; retry++ }) {
+                                Text(stringResource(R.string.action_retry))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
+
     var entryType by remember(existingEntry) { mutableStateOf(existingEntry?.entryType ?: EntryType.WEBSITE) }
     var title by remember(existingEntry) { mutableStateOf(existingEntry?.title.orEmpty()) }
     var username by remember(existingEntry) { mutableStateOf(existingEntry?.username.orEmpty()) }
@@ -480,12 +514,17 @@ fun EntryEditorScreen(
 
                 Spacer(Modifier.height(6.dp))
 
+                if (errorMessage != null) {
+                    Text(errorMessage, color = MaterialTheme.colorScheme.error)
+                }
                 EmeraldPrimaryButton(
                     text = stringResource(R.string.action_save),
                     onClick = {
-                        onSave(entryType, title, username, secret, host, notes, folder, category, tagsRaw, isFavorite)
+                        val originalTags = existingEntry?.tags.orEmpty()
+                        val tags = if (tagsRaw == originalTags.joinToString(", ")) originalTags else tagsRaw.split(",")
+                        onSave(entryId, entryType, title, username, secret, host, notes, folder, category, tags, isFavorite)
                     },
-                    enabled = title.isNotBlank(),
+                    enabled = title.isNotBlank() && !isSaving,
                     modifier = Modifier.fillMaxWidth(),
                     testTag = "editor_save_button"
                 )

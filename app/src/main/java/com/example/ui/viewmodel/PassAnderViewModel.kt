@@ -43,9 +43,6 @@ data class PassAnderUiState(
     val hasVaultInitialized: Boolean = false,
     val isVaultUnlocked: Boolean = false,
     val entries: List<VaultEntry> = emptyList(),
-    val selectedEntry: VaultEntry? = null,
-    val selectedEntryLoading: Boolean = false,
-    val selectedEntryError: String? = null,
     val auditReport: SecurityAuditReport = LocalSecurityAuditor.analyze(emptyList()),
     val devices: List<DeviceInfo> = emptyList(),
     val securityEvents: List<SecurityEventInfo> = emptyList(),
@@ -71,16 +68,12 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
     private val _errorMessage = MutableStateFlow<String?>(null)
     private val _activeQrSession = MutableStateFlow<ActiveQrPairingSession?>(null)
     private val _totpSetupData = MutableStateFlow<Pair<String, String>?>(null)
-    private val _selectedEntry = MutableStateFlow<VaultEntry?>(null)
-    private val _selectedEntryLoading = MutableStateFlow(false)
-    private val _selectedEntryError = MutableStateFlow<String?>(null)
     private val _accountSessionStartup = MutableStateFlow(AccountSessionStartup())
 
     private var lastBackgroundedAtElapsedMs: Long? = null
     @Volatile
     private var lastInteractionAtElapsedMs: Long = SystemClock.elapsedRealtime()
     private var inactivityTickerJob: Job? = null
-    private var selectedEntryRequestId = 0L
 
     private val coreFlow = combine(
         repo.preferencesFlow,
@@ -112,25 +105,13 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
         MetaSnapshot(busy, status, error, qr, totp)
     }
 
-    private val fullMetaFlow = combine(
-        metaFlow,
-        _selectedEntry,
-        _selectedEntryLoading,
-        _selectedEntryError
-    ) { meta, selected, selectedLoading, selectedError ->
-        FullMetaSnapshot(meta, selected, selectedLoading, selectedError)
-    }
-
     val uiState: StateFlow<PassAnderUiState> =
-        combine(coreFlow, secondaryFlow, fullMetaFlow, _accountSessionStartup) { core, sec, fullMeta, startup ->
+        combine(coreFlow, secondaryFlow, metaFlow, _accountSessionStartup) { core, sec, meta, startup ->
         PassAnderUiState(
             preferences = core.prefs,
             hasVaultInitialized = core.hasVault,
             isVaultUnlocked = core.unlocked,
             entries = core.entries,
-            selectedEntry = if (core.unlocked) fullMeta.selectedEntry else null,
-            selectedEntryLoading = fullMeta.selectedEntryLoading,
-            selectedEntryError = if (core.unlocked) fullMeta.selectedEntryError else null,
             auditReport = sec.audit,
             devices = sec.devices,
             securityEvents = sec.events,
@@ -139,11 +120,11 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
             accountSessionReady = startup.isReady,
             requiresAccountLogin = startup.requiresLogin || core.prefs.accountReauthenticationRequired,
             clipboardSecondsRemaining = sec.clipSec,
-            isBusy = fullMeta.meta.busy,
-            statusMessage = fullMeta.meta.status,
-            errorMessage = fullMeta.meta.error,
-            activeQrSession = fullMeta.meta.qr,
-            totpSetupData = fullMeta.meta.totp
+            isBusy = meta.busy,
+            statusMessage = meta.status,
+            errorMessage = meta.error,
+            activeQrSession = meta.qr,
+            totpSetupData = meta.totp
         )
     }.stateIn(
         scope = viewModelScope,
@@ -235,10 +216,6 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     private fun clearEphemeralSensitiveUiState() {
-        selectedEntryRequestId++
-        _selectedEntry.value = null
-        _selectedEntryLoading.value = false
-        _selectedEntryError.value = null
         _totpSetupData.value = null
         _activeQrSession.value?.keyPair?.wipe()
         _activeQrSession.value = null
@@ -266,53 +243,7 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
         inactivityTickerJob = null
     }
 
-    fun loadSelectedEntry(entryId: String?) {
-        val requestId = ++selectedEntryRequestId
-        if (entryId == null) {
-            _selectedEntry.value = null
-            _selectedEntryLoading.value = false
-            _selectedEntryError.value = null
-            return
-        }
-        _selectedEntry.value = null
-        _selectedEntryLoading.value = true
-        _selectedEntryError.value = null
-        viewModelScope.launch {
-            try {
-                repo.decryptEntryById(entryId)
-                    .onSuccess {
-                        if (requestId == selectedEntryRequestId) {
-                            _selectedEntry.value = it
-                            _selectedEntryError.value = null
-                        }
-                    }
-                    .onFailure {
-                        if (requestId == selectedEntryRequestId) {
-                            _selectedEntry.value = null
-                            _selectedEntryError.value = app.getString(R.string.error_generic)
-                        }
-                    }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                if (requestId == selectedEntryRequestId) {
-                    _selectedEntry.value = null
-                    _selectedEntryError.value = app.getString(R.string.error_generic)
-                }
-            } finally {
-                if (requestId == selectedEntryRequestId) {
-                    _selectedEntryLoading.value = false
-                }
-            }
-        }
-    }
-
-    fun clearSelectedEntry() {
-        selectedEntryRequestId++
-        _selectedEntry.value = null
-        _selectedEntryLoading.value = false
-        _selectedEntryError.value = null
-    }
+    suspend fun loadEntry(entryId: String): Result<VaultEntry> = repo.decryptEntryById(entryId)
 
     fun updateApiBaseUrl(url: String) {
         viewModelScope.launch {
@@ -594,15 +525,15 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
         notes: String,
         folder: String,
         category: String,
-        tagsRaw: String,
+        tags: List<String>,
         isFavorite: Boolean,
         onSaved: (String) -> Unit
     ) {
+        if (_isBusy.value) return
+        _isBusy.value = true
         recordUserInteraction()
         viewModelScope.launch {
-            _isBusy.value = true
             clearFeedback()
-            val tags = tagsRaw.split(",").map { it.trim() }.filter { it.isNotEmpty() }
             val res = repo.saveEntry(
                 existingId = existingId,
                 entryType = entryType,
@@ -618,7 +549,6 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
             )
             _isBusy.value = false
             res.onSuccess {
-                loadSelectedEntry(it.id)
                 VaultSyncWorker.enqueue(app)
                 onSaved(it.id)
             }.onFailure {
@@ -644,7 +574,6 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
                 tags = fullEntry.tags,
                 isFavorite = !fullEntry.isFavorite
             ).onSuccess {
-                loadSelectedEntry(it.id)
                 VaultSyncWorker.enqueue(app)
             }.onFailure {
                 _errorMessage.value = it.message
@@ -659,7 +588,6 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
             val res = repo.deleteEntry(entryId)
             _isBusy.value = false
             res.onSuccess {
-                _selectedEntry.value = null
                 VaultSyncWorker.enqueue(app)
                 onDeleted()
             }.onFailure { _errorMessage.value = it.message }
@@ -703,7 +631,6 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
         recordUserInteraction()
         viewModelScope.launch {
             repo.resolveConflict(entryId, keepLocal)
-                .onSuccess { loadSelectedEntry(entryId) }
                 .onFailure { _errorMessage.value = it.message }
         }
     }
@@ -928,13 +855,6 @@ class PassAnderViewModel(application: Application) : AndroidViewModel(applicatio
         val error: String?,
         val qr: ActiveQrPairingSession?,
         val totp: Pair<String, String>?
-    )
-
-    private data class FullMetaSnapshot(
-        val meta: MetaSnapshot,
-        val selectedEntry: VaultEntry?,
-        val selectedEntryLoading: Boolean,
-        val selectedEntryError: String?
     )
 
     private data class AccountSessionStartup(

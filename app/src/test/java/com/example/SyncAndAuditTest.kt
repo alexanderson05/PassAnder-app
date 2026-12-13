@@ -187,6 +187,88 @@ class SyncAndAuditTest {
         db.close()
     }
 
+
+    @Test
+    fun offlineEditKeepsIdentityAndUntouchedFieldsAndSurvivesRepositoryRestart() = runTest {
+        val userId = repository.setupOfflineOnlyVault("local@device")
+        val passphrase = "DemoVault-Only-2026"
+        repository.initializeMasterPassword(
+            passphrase.toCharArray(),
+            KdfParams(memoryKiB = 4096, iterations = 1, parallelism = 1, outputLengthBytes = 32)
+        ).getOrThrow()
+        suspend fun save(id: String?, title: String) = repository.saveEntry(
+            existingId = id,
+            entryType = EntryType.CUSTOM,
+            title = title,
+            username = "demo@example.invalid",
+            secret = "Only-a-fictional-example",
+            host = "",
+            notes = "Retain these notes",
+            folder = "Demo Folder",
+            category = "Demo Category",
+            tags = listOf("tag, with comma", "sample"),
+            isFavorite = true
+        )
+        val created = save(null, "Original demo").getOrThrow()
+        val original = repository.decryptEntryById(created.id).getOrThrow()
+        assertEquals(1, db.vaultDao().getAllEntriesForUser(userId).size)
+        val edited = save(original.id, "Updated demo").getOrThrow()
+        val expected = original.copy(title = "Updated demo", updatedAt = edited.updatedAt, version = original.version + 1)
+
+        assertEquals(expected, repository.decryptEntryById(original.id).getOrThrow())
+        val raw = db.vaultDao().getAllEntriesForUser(userId).single()
+        assertEquals(original.id, raw.id)
+        assertFalse(raw.encryptedEnvelopeJson.contains("Updated demo"))
+        assertFalse(raw.encryptedEnvelopeJson.contains(original.secret))
+
+        repository.lockVault()
+        val restarted = VaultRepository(
+            context = context,
+            db = db,
+            preferencesStore = prefs,
+            keystoreManager = KeystoreManager(),
+            metadataProtector = AesGcmLocalDataProtector(),
+            apiProvider = { fakeApi }
+        )
+        restarted.unlockWithMasterPassword(passphrase.toCharArray()).getOrThrow()
+        assertEquals(expected, restarted.decryptEntryById(original.id).getOrThrow())
+
+        val second = saveDemoEntry(restarted, null, "Separate demo").getOrThrow()
+        assertTrue(second.id != original.id)
+        assertEquals(setOf(original.id, second.id), db.vaultDao().getAllEntriesForUser(userId).map { it.id }.toSet())
+    }
+
+    @Test
+    fun updatingMissingOrDeletedEntryNeverInsertsOrRevivesIt() = runTest {
+        val userId = repository.setupOfflineOnlyVault("local@device")
+        repository.initializeMasterPassword(
+            "DemoVault-Only-2026".toCharArray(),
+            KdfParams(memoryKiB = 4096, iterations = 1, parallelism = 1, outputLengthBytes = 32)
+        ).getOrThrow()
+        assertTrue(saveDemoEntry(repository, "missing-demo-id", "Rejected").isFailure)
+        assertTrue(db.vaultDao().getAllEntriesForUser(userId).isEmpty())
+
+        val created = saveDemoEntry(repository, null, "Temporary demo").getOrThrow()
+        repository.deleteEntry(created.id).getOrThrow()
+        val before = db.vaultDao().getAllEntriesForUser(userId)
+        assertTrue(saveDemoEntry(repository, created.id, "Cannot revive").isFailure)
+        assertEquals(before, db.vaultDao().getAllEntriesForUser(userId))
+    }
+
+    private suspend fun saveDemoEntry(repo: VaultRepository, id: String?, title: String) = repo.saveEntry(
+        existingId = id,
+        entryType = EntryType.CUSTOM,
+        title = title,
+        username = "",
+        secret = "",
+        host = "",
+        notes = "",
+        folder = "Personal",
+        category = "General",
+        tags = emptyList(),
+        isFavorite = false
+    )
+
     @Test
     fun `offline entry storage encrypts all sensitive fields in Room and clears memory on lock`() = runTest {
         val localUserId = repository.setupOfflineOnlyVault("local@device")

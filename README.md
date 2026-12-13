@@ -65,7 +65,7 @@ For deployment, set `ENVIRONMENT` to `production` and set `JWT_SIGNING_SECRET` a
 
 ### Permissions, notifications, and limitations
 
-The app uses Internet and network state for sync, camera access for QR pairing, and Android biometrics for optional unlock. Android 13 and later require notification permission to show system notifications. FCM signals contain an event ID and type, and the app opens through its normal authentication and lock flow. Authenticated event history supports catch-up. FCM can be delayed or suppressed, and offline devices may receive remote lock only after reconnecting. This repository requires your own deployment for sync and Firebase configuration for push. No signed APK is currently listed under Releases.
+The app uses Internet and network state for sync, camera access for QR pairing, and Android biometrics for optional unlock. Android 13 and later require notification permission to show system notifications. FCM signals contain an event ID and type, and the app opens through its normal authentication and lock flow. Authenticated event history supports catch-up. FCM can be delayed or suppressed, and offline devices may receive remote lock only after reconnecting. This repository requires your own deployment for sync and Firebase configuration for push. Download the signed Android APK from [Releases](https://github.com/alexanderson05/PassAnder-app/releases/latest).
 
 ### License and vulnerability reporting
 
@@ -135,7 +135,7 @@ npm run deploy
 
 ### مجوزهای اندروید، اعلان‌ها و محدودیت‌ها
 
-برنامه از اینترنت و وضعیت شبکه برای همگام‌سازی، دوربین برای QR و زیست‌سنجی برای باز کردن اختیاری قفل استفاده می‌کند. در اندروید ۱۳ و بالاتر، نمایش اعلان سیستمی مجوز می‌خواهد. پیام FCM شناسه و نوع رویداد را می‌فرستد و برنامه از مسیر معمول احراز هویت و قفل باز می‌شود. تاریخچهٔ رویداد پس از ورود قابل بازیابی است. FCM ممکن است با تأخیر برسد یا نمایش داده نشود. قفل راه‌دور دستگاه آفلاین ممکن است تا اتصال بعدی اعمال نشود. همگام‌سازی به استقرار شخصی و اعلان‌ها به تنظیم Firebase نیاز دارند. فعلاً APK امضاشده‌ای در بخش Releases منتشر نشده است.
+برنامه از اینترنت و وضعیت شبکه برای همگام‌سازی، دوربین برای QR و زیست‌سنجی برای باز کردن اختیاری قفل استفاده می‌کند. در اندروید ۱۳ و بالاتر، نمایش اعلان سیستمی مجوز می‌خواهد. پیام FCM شناسه و نوع رویداد را می‌فرستد و برنامه از مسیر معمول احراز هویت و قفل باز می‌شود. تاریخچهٔ رویداد پس از ورود قابل بازیابی است. FCM ممکن است با تأخیر برسد یا نمایش داده نشود. قفل راه‌دور دستگاه آفلاین ممکن است تا اتصال بعدی اعمال نشود. همگام‌سازی به استقرار شخصی و اعلان‌ها به تنظیم Firebase نیاز دارند. نسخهٔ امضاشدهٔ اندروید را از [بخش انتشارها](https://github.com/alexanderson05/PassAnder-app/releases/latest) دریافت کنید.
 
 ### مجوز و گزارش آسیب‌پذیری
 

@@ -20,13 +20,11 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +48,7 @@ import androidx.navigation.toRoute
 import com.example.R
 import com.example.domain.model.AppLanguage
 import com.example.domain.model.EntryType
+import com.example.domain.model.VaultEntry
 import com.example.ui.screens.AboutPassAnderScreen
 import com.example.ui.screens.AccountSettingsScreen
 import com.example.ui.screens.CategoriesScreen
@@ -495,13 +494,11 @@ fun PassAnderAppScaffold(
 
                     composable<PassAnderRoute.EntryDetail> { entry ->
                         val args = entry.toRoute<PassAnderRoute.EntryDetail>()
+                        if (!state.isVaultUnlocked) return@composable
+                        var item by remember(args.entryId) { mutableStateOf<VaultEntry?>(null) }
                         LaunchedEffect(args.entryId, state.entries) {
-                            viewModel.loadSelectedEntry(args.entryId)
+                            item = viewModel.loadEntry(args.entryId).getOrNull()
                         }
-                        DisposableEffect(args.entryId) {
-                            onDispose { viewModel.clearSelectedEntry() }
-                        }
-                        val item = state.selectedEntry?.takeIf { it.id == args.entryId }
                         EntryDetailScreen(
                             entry = item,
                             clipboardSecondsRemaining = state.clipboardSecondsRemaining,
@@ -518,58 +515,31 @@ fun PassAnderAppScaffold(
 
                     composable<PassAnderRoute.EntryEditor> { entry ->
                         val args = entry.toRoute<PassAnderRoute.EntryEditor>()
-                        val editId = args.entryId
-                        if (editId != null) {
-                            LaunchedEffect(editId) {
-                                viewModel.loadSelectedEntry(editId)
-                            }
-                            DisposableEffect(editId) {
-                                onDispose { viewModel.clearSelectedEntry() }
-                            }
-                        }
-                        val existing = editId?.let { id -> state.selectedEntry?.takeIf { it.id == id } }
-                        if (editId != null && existing == null && state.selectedEntryLoading) {
-                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                CircularProgressIndicator()
-                            }
-                        } else if (editId != null && existing == null && state.selectedEntryError != null) {
-                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                Column(
-                                    horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                        if (!state.isVaultUnlocked) return@composable
+                        EntryEditorScreen(
+                            entryId = args.entryId,
+                            loadEntry = viewModel::loadEntry,
+                            isSaving = state.isBusy,
+                            errorMessage = state.errorMessage,
+                            onBack = { navController.popBackStack() },
+                            onSave = { id, type, title, user, secret, host, notes, folder, cat, tags, fav ->
+                                viewModel.saveEntry(
+                                    existingId = id,
+                                    entryType = type,
+                                    title = title,
+                                    username = user,
+                                    secret = secret,
+                                    host = host,
+                                    notes = notes,
+                                    folder = folder,
+                                    category = cat,
+                                    tags = tags,
+                                    isFavorite = fav
                                 ) {
-                                    Text(
-                                        text = state.selectedEntryError,
-                                        color = androidx.compose.material3.MaterialTheme.colorScheme.error
-                                    )
-                                    OutlinedButton(onClick = { viewModel.loadSelectedEntry(editId) }) {
-                                        Text(stringResource(R.string.action_retry))
-                                    }
+                                    navController.popBackStack()
                                 }
                             }
-                        } else {
-                            EntryEditorScreen(
-                                existingEntry = existing,
-                                onBack = { navController.popBackStack() },
-                                onSave = { type, title, user, secret, host, notes, folder, cat, tags, fav ->
-                                    viewModel.saveEntry(
-                                        existingId = existing?.id,
-                                        entryType = type,
-                                        title = title,
-                                        username = user,
-                                        secret = secret,
-                                        host = host,
-                                        notes = notes,
-                                        folder = folder,
-                                        category = cat,
-                                        tagsRaw = tags,
-                                        isFavorite = fav
-                                    ) {
-                                        navController.popBackStack()
-                                    }
-                                }
-                            )
-                        }
+                        )
                     }
 
                     composable<PassAnderRoute.SecurityOverview> {
