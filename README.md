@@ -10,7 +10,19 @@ PassAnder is an Android password manager with an offline vault, optional encrypt
 
 ### Screenshots
 
-Android screen capture is blocked by the application’s secure window. Screenshots of the vault, categories, item details, settings, and device management are currently unavailable in both languages.
+Captured in the running Android app using an isolated offline demo build and fictional records. The regular builds keep Android’s secure-window protection.
+
+| Vault | Categories | Folders |
+| --- | --- | --- |
+| <img src="docs/screenshots/en-vault.png" width="220" alt="Vault"> | <img src="docs/screenshots/en-categories.png" width="220" alt="Categories"> | <img src="docs/screenshots/en-folders.png" width="220" alt="Folders"> |
+
+| Item details | Add an item | Settings |
+| --- | --- | --- |
+| <img src="docs/screenshots/en-item-details.png" width="220" alt="Item details"> | <img src="docs/screenshots/en-add-item.png" width="220" alt="Add an item"> | <img src="docs/screenshots/en-settings.png" width="220" alt="Settings"> |
+
+| Authorized devices |
+| --- |
+| <img src="docs/screenshots/en-devices.png" width="220" alt="Authorized devices"> |
 
 ### Stack and architecture
 
@@ -69,7 +81,19 @@ PassAnder یک مدیر گذرواژهٔ اندروید با خزانهٔ آفل
 
 ### تصاویر برنامه
 
-پنجرهٔ امن برنامه جلوی ثبت تصویر صفحه از طریق اندروید را می‌گیرد. در حال حاضر تصویر خزانه، دسته‌بندی‌ها، جزئیات رکورد، تنظیمات و مدیریت دستگاه‌ها در هر دو زبان در دسترس نیست.
+این تصاویر از خود برنامهٔ اندروید در نسخهٔ آزمایشیِ مجزا و آفلاین، با رکوردهای ساختگی گرفته شده‌اند. محافظت از پنجرهٔ امن اندروید در نسخه‌های عادی فعال است.
+
+| گاوصندوق | دسته‌بندی‌ها | پوشه‌ها |
+| --- | --- | --- |
+| <img src="docs/screenshots/fa-vault.png" width="220" alt="گاوصندوق"> | <img src="docs/screenshots/fa-categories.png" width="220" alt="دسته‌بندی‌ها"> | <img src="docs/screenshots/fa-folders.png" width="220" alt="پوشه‌ها"> |
+
+| جزئیات رکورد | افزودن رکورد | تنظیمات |
+| --- | --- | --- |
+| <img src="docs/screenshots/fa-item-details.png" width="220" alt="جزئیات رکورد"> | <img src="docs/screenshots/fa-add-item.png" width="220" alt="افزودن رکورد"> | <img src="docs/screenshots/fa-settings.png" width="220" alt="تنظیمات"> |
+
+| دستگاه‌های مجاز |
+| --- |
+| <img src="docs/screenshots/fa-devices.png" width="220" alt="دستگاه‌های مجاز"> |
 
 ### فناوری‌ها و معماری
 
